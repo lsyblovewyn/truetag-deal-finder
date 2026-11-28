@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrueTag — Black Friday deals, honestly graded</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, each one read at its store or in a named deals source, graded for whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">TT</span>
+    <div>
+      <h1>TrueTag</h1>
+      <p class="tagline">Black Friday deals, honestly graded.</p>
+    </div>
+  </div>
+  <p class="head-note" id="head-stats">Loading the board…</p>
+</header>
+
+<section class="method" aria-label="How deals are graded">
+  <h2>How a deal earns its tag</h2>
+  <ul class="method-list">
+    <li><span class="pill pill-true-low">True low</span> A cited source calls it the lowest price seen, or it is 55%+ off list.</li>
+    <li><span class="pill pill-strong">Strong price</span> 30–54% off list at a major store's Black Friday sale.</li>
+    <li><span class="pill pill-routine">Routine sale</span> 12–29% off: real, but this size of cut shows up outside Black Friday too.</li>
+    <li><span class="pill pill-thin">Thin discount</span> Under 12% off: buy it only if you wanted it anyway.</li>
+  </ul>
+  <p class="method-note">Every price below was read by our agent on 2026-11-28 (UTC) at the store or in the named deals source on its card. Prices move fast this weekend; the check time is on every card.</p>
+</section>
+
+<section class="controls" aria-label="Search and filters">
+  <label class="search-box">
+    <span class="visually-hidden">Search deals</span>
+    <input id="search" type="search" placeholder="Search products, stores, categories…" autocomplete="off">
+  </label>
+  <div class="control-row">
+    <label>Store
+      <select id="store-filter"></select>
+    </label>
+    <label>At least
+      <select id="discount-filter">
+        <option value="0">Any discount</option>
+        <option value="20">20% off</option>
+        <option value="30">30% off</option>
+        <option value="40">40% off</option>
+        <option value="50">50% off</option>
+      </select>
+    </label>
+    <label>Tag
+      <select id="verdict-filter">
+        <option value="">All tags</option>
+        <option value="true-low">True low</option>
+        <option value="strong">Strong price</option>
+        <option value="routine">Routine sale</option>
+        <option value="thin">Thin discount</option>
+      </select>
+    </label>
+    <label>Sort
+      <select id="sort-order">
+        <option value="discount">Biggest % off</option>
+        <option value="saving">Biggest $ saving</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+      </select>
+    </label>
+  </div>
+  <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+</section>
+
+<main>
+  <p class="result-count" id="result-count" role="status"></p>
+  <div class="grid" id="deal-grid"></div>
+  <p class="empty" id="empty-state" hidden>No deals match those filters. Loosen a filter and the board fills up again.</p>
+</main>
+
+<footer class="site-foot">
+  <p><strong>TrueTag</strong> is a one-weekend deal board built for Black Friday and Cyber Monday 2026. Deals were gathered and checked on 2026-11-28 (UTC) from the sources named on each card. We earn nothing from the store links; they are plain links to the product at its store.</p>
+  <p>Prices and stock change quickly during the sale weekend. If a card and its store disagree, the store is right and the card is history.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
